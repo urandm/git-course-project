@@ -62,6 +62,18 @@ public final class Journal {
         return Collections.unmodifiableList(lines);
     }
 
+    public List<String> list(int limit) throws IOException {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be a positive integer.");
+        }
+        List<String> allLines = list();
+        if (allLines.isEmpty()) {
+            return Collections.emptyList();
+        }
+        int fromIndex = Math.max(0, allLines.size() - limit);
+        return Collections.unmodifiableList(allLines.subList(fromIndex, allLines.size()));
+    }
+
     public List<String> search(LocalDate date) throws IOException {
         Objects.requireNonNull(date);
         List<String> matches = new ArrayList<>();
